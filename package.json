@@ -1,7 +1,7 @@
 {
   "name": "ratchat-desktop",
   "productName": "Ratchat",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Ratchat for Windows",
   "author": "Ratnet Group",
   "main": "main.js",

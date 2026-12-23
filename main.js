@@ -1,4 +1,4 @@
-const { app, BrowserWindow, Menu, Tray, desktopCapturer, dialog, ipcMain, session, shell } = require('electron');
+﻿const { app, BrowserWindow, Menu, Tray, desktopCapturer, dialog, ipcMain, session, shell } = require('electron');
 const { autoUpdater } = require('electron-updater');
 const fs = require('fs');
 const path = require('path');
@@ -135,7 +135,7 @@ if (!app.requestSingleInstanceLock()) {
   ipcMain.on('show', show);
 
   app.whenReady().then(() => {
-    const allowed = ['media', 'notifications', 'fullscreen', 'clipboard-sanitized-write'];
+    const allowed = ['media', 'display-capture', 'notifications', 'fullscreen', 'clipboard-sanitized-write'];
     session.defaultSession.setPermissionRequestHandler((contents, permission, callback, details) => {
       callback(allowed.includes(permission) && (permission === 'fullscreen' || ours(details.requestingUrl)));
     });
