@@ -1,4 +1,5 @@
 const { app, BrowserWindow, Menu, Tray, desktopCapturer, dialog, ipcMain, session, shell } = require('electron');
+const { autoUpdater } = require('electron-updater');
 const fs = require('fs');
 const path = require('path');
 
@@ -46,6 +47,27 @@ async function pickScreen(request, callback) {
   } catch {
     // Electron throws when the request is turned down.
   }
+}
+
+function trayMenu(update) {
+  return Menu.buildFromTemplate([
+    { label: 'Open Ratchat', click: show },
+    ...(update ? [{ label: `Restart to update to ${update}`, click: () => {
+      quitting = true;
+      autoUpdater.quitAndInstall();
+    } }] : []),
+    { label: 'Start with Windows', type: 'checkbox', checked: startsAtLogin(), click: (item) => setStartAtLogin(item.checked) },
+    { label: 'Quit', click: () => app.quit() },
+  ]);
+}
+
+// Downloads in the background and installs on quit, or sooner from the tray.
+function watchForUpdates() {
+  autoUpdater.on('update-downloaded', ({ version }) => tray.setContextMenu(trayMenu(version)));
+  autoUpdater.on('error', (error) => console.error('Update check failed:', error.message));
+  const check = () => autoUpdater.checkForUpdatesAndNotify().catch(() => {});
+  check();
+  setInterval(check, 4 * 60 * 60 * 1000);
 }
 
 function create() {
@@ -128,11 +150,8 @@ if (!app.requestSingleInstanceLock()) {
 
     tray = new Tray(ICON);
     tray.setToolTip('Ratchat');
-    tray.setContextMenu(Menu.buildFromTemplate([
-      { label: 'Open Ratchat', click: show },
-      { label: 'Start with Windows', type: 'checkbox', checked: startsAtLogin(), click: (item) => setStartAtLogin(item.checked) },
-      { label: 'Quit', click: () => app.quit() },
-    ]));
+    tray.setContextMenu(trayMenu());
     tray.on('click', show);
+    if (app.isPackaged) watchForUpdates();
   });
 }

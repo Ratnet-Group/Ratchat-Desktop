@@ -1,7 +1,7 @@
 {
   "name": "ratchat-desktop",
   "productName": "Ratchat",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Ratchat for Windows",
   "author": "Ratnet Group",
   "main": "main.js",
@@ -18,10 +18,19 @@
     ],
     "win": {
       "icon": "icon.png"
+    },
+    "artifactName": "Ratchat-Setup-${version}.${ext}",
+    "publish": {
+      "provider": "github",
+      "owner": "Ratnet-Group",
+      "repo": "Ratchat-Desktop"
     }
   },
   "devDependencies": {
     "electron": "^45.8.2",
     "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
   }
 }
